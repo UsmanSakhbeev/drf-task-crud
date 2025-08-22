@@ -24,3 +24,7 @@ staticfiles/
 .coverage
 htmlcov/
 .pytest_cache/
+
+# uv
+uv.lock
+.python-version
