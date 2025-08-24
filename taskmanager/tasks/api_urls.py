@@ -1,9 +1,8 @@
-from django.urls import include, path
-from rest_framework.routers import DefaultRouter
+from django.urls import path
 
-router = DefaultRouter()
-# router.register('tasks', TaskViewSet, basename='task')  # подключим позже
+from .views import TaskDetailAPIView, TaskListCreateAPIView
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('tasks/', TaskListCreateAPIView.as_view(), name='task-list-create'),
+    path('tasks/<uuid:id>/', TaskDetailAPIView.as_view(), name='task-detail'),
 ]
